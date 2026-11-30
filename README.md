@@ -149,8 +149,11 @@ Il massimo è 2500 punti (dieci risposte n. 1, 14 km di quota). Nell'esempio: 10
 calcolata come nel gioco, e il nome della zona.
 
 Vale anche il messaggio della tappa con la folla (`Noillirk #37 · 🧍38/100`), che ha gli stessi cerchi.
-Non contano invece `Noillirk Unlimited` (non è il daily) e la versione `Krillion-style`, dove vince la
-risposta più rara: è un altro gioco, e il bot la ignora senza segnalarla.
+Non contano invece `Noillirk Unlimited` e `Draft` (non sono il daily) e la versione `Krillion-style`, dove
+vince la risposta più rara: sono altri giochi, e il bot li ignora senza segnalarli.
+
+Dal 26.11.2026 il gioco si chiama **Crowdict** e i messaggi cominciano con `Crowdict #47 · 3,875m`: è lo
+stesso daily (stessa numerazione, stessi punti) e il bot lo conta come Noillirk. Vanno bene tutti e due i nomi.
 
 La pagina di Noillirk è un bosco in pixel art, come [noillirk.com](https://noillirk.com): in alto le cime
 degli alberi e il krill che sale con i palloncini, poi i tronchi nella nebbia, e in fondo alla pagina il

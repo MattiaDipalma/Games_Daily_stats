@@ -270,6 +270,44 @@ test('Noillirk: messaggi che non sono risultati', () => {
   }
 });
 
+// Dal 26.11.2026 il gioco si chiama Crowdict: stesso daily, stessa numerazione, stessi punti.
+// Messaggi veri del gruppo: i punti sono quelli che danno la quota scritta nel messaggio.
+for (const [head, zone, grid, puzzle, score] of [
+  ['Crowdict #47 · 3,875m', 'The Snowline', '🟡🔵🔵🟡🟡🟠🟡⚫⚫⚫', 47, 1100],
+  ['Crowdict #47 · 9,140m', 'Everest Height', '🟠🟡🟣🟠🟠🟡🟠🟡🟡⚪', 47, 1840],
+  ['Crowdict #47 · 10.3 km', 'Cruising Altitude', '🟡🟡🟡🟡🟡🟡🟡🟡⚫🟠', 47, 2000],
+  ['Crowdict #47 · 10.1 km', 'Cruising Altitude', '🟡🔵🟡🟠🟡🟡🟡🟡🟡⚫', 47, 1975],
+  ['Crowdict #47 · 7,438m', 'Inside the Storm', '🟡🟡🔵🟡🟡🟠🟡⚫🔵🟠', 47, 1575],
+  ['Crowdict #43 · 13.7 km', 'The Jet Stream', '🟡🟡🟠🟡🟡🟡🟡🟡🟡🟡', 43, 2450],
+]) {
+  test(`Crowdict (il nuovo nome di Noillirk): ${head}`, () => {
+    const text = `${head}\n${zone}\n${grid}\nMind Reader`;
+    assert.deepEqual(one(text), { game: 'noillirk', puzzle, score, grid });
+  });
+}
+
+test('Crowdict: Draft, Unlimited e Krillion-style non sono il daily', () => {
+  const draft = `Crowdict Draft #10 · Countries\n🟡⚪⚫🟡🟡🟣🟡🟠⚫🟣 · 1,385 pts\ncrowdict.com/c/a1b2`;
+  for (const text of [
+    draft,
+    `Crowdict Draft #10 · Countries\n${NOILLIRK_GRID}\ncrowdict.com/c/a1b2`,
+    `Crowdict Unlimited · 🧍38/100\n${NOILLIRK_GRID}\nCrowd Whisperer`,
+    `Crowdict #43 · Krillion-style · 5,375m\nInside the Storm\n${NOILLIRK_GRID}\nTrailblazer`,
+  ]) {
+    assert.deepEqual(parseMessage(text), [], text);
+    assert.equal(looksLikeResult(text), false, text);
+  }
+  // i cerchi del Draft non finiscono nel gioco di sopra, e il daily nello stesso messaggio conta
+  const [songless, ...rest] = parseMessage(`Songless #455\n🟩⬜⬜⬜⬜ [Top Hits]\n${draft}`);
+  assert.deepEqual([songless.score, songless.grid, rest.length], [100, '🟩⬜⬜⬜⬜ [Top Hits]', 0]);
+  const daily = `Crowdict #47 · 5,375m\nInside the Storm\n${NOILLIRK_GRID}\nMind Reader`;
+  for (const text of [`${draft}\n\n${daily}`, `${daily}\n\n${draft}`]) {
+    assert.deepEqual([one(text).puzzle, one(text).score], [47, 1300]);
+  }
+  // il link non è un'intestazione
+  assert.deepEqual(parseMessage(`crowdict.com/c/a1b2\n${NOILLIRK_GRID}`), []);
+});
+
 // ---------------------------------------------------------------------------
 // Più giochi nello stesso messaggio
 
