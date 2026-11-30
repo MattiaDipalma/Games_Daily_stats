@@ -23,8 +23,10 @@
 //   🟣 top 5 50, 🔵 top 10 25, ⚪ fuori dal tabellone 10, ⚫ saltata o tempo scaduto 0, moltiplicati per
 //   il peso della domanda (×1 le prime due, ×2 dalla 3ª alla 5ª, ×3 dalla 6ª all'8ª, ×4 le ultime due).
 //   Massimo 2500. Vale anche la tappa con la folla ("Noillirk #37 · 🧍38/100"), che ha gli stessi
-//   cerchi. Non contano "Noillirk Unlimited" (non è il daily) e la versione "Krillion-style", dove vince
-//   la risposta più rara: è un altro gioco.
+//   cerchi. Non contano "Noillirk Unlimited" e "Draft" (non sono il daily) e la versione
+//   "Krillion-style", dove vince la risposta più rara: è un altro gioco.
+//   Dal 26.11.2026 il gioco si chiama Crowdict ("Crowdict #47 · 3,875m"): è lo stesso daily, con la
+//   stessa numerazione e gli stessi punti, e qui resta "noillirk".
 //
 // Un messaggio può contenere più giochi: ogni intestazione apre un blocco nuovo.
 
@@ -59,13 +61,14 @@ const HEADERS = {
   // dal nome del gioco ("Magnitudle — Size It Up"): basta una delle due parti
   magnitudle: /magnitudle|size\s*it\s*up/i,
   // "Noillirk #37 · 5,375m": il numero del daily (dopo il #1000 con la virgola, "#1,234").
-  // Anche "Noillirk Unlimited" apre un blocco, così i suoi cerchi non finiscono nel gioco di sopra.
-  noillirk: /noillirk(?:\s*#\s*(\d{1,3}(?:,\d{3})+|\d+)|\s+unlimited)/i,
+  // "Crowdict" è il nuovo nome dello stesso gioco. Anche "Unlimited" e "Draft" aprono un blocco, così i
+  // loro cerchi non finiscono nel gioco di sopra.
+  noillirk: /(?:noillirk|crowdict)(?:\s*#\s*(\d{1,3}(?:,\d{3})+|\d+)|\s+(?:unlimited|draft))/i,
 };
 
 // Noillirk: le partite che non sono il daily normale (su una riga d'intestazione). Non contano e
 // non vanno segnalate. "Krillion-style" anche scritto con lo spazio o con un altro trattino.
-const NOILLIRK_OTHER = /noillirk\s+unlimited|noillirk.*krillion\W*style/i;
+const NOILLIRK_OTHER = /(?:noillirk|crowdict)(?:\s+(?:unlimited|draft)|.*krillion\W*style)/i;
 
 // caratteri invisibili che WhatsApp inserisce a volte (LRM, RLM, ZWSP, BOM, isolamenti).
 // Lo ZWJ (U+200D) resta: serve alle emoji composte.
@@ -274,7 +277,7 @@ export function noillirkScore(circles) {
 }
 
 function parseNoillirkBlock(lines) {
-  // Unlimited (non è il daily) e Krillion-style (vince la risposta più rara) sono altri giochi
+  // Unlimited e Draft (non sono il daily) e Krillion-style (vince la risposta più rara) sono altri giochi
   const header = lines[0].match(HEADERS.noillirk);
   if (!header[1] || NOILLIRK_OTHER.test(lines[0])) return null;
   const puzzle = number(header[1]);
@@ -340,7 +343,6 @@ export function parseMessage(text) {
   return results;
 }
 
-// crowdict.com: il nuovo indirizzo di Noillirk dal 2027, il testo da condividere potrebbe cambiare
 const GAME_WORD_RE = /krillion|songless|magnitudle|size\s*it\s*up|noillirk|crowdict/i;
 
 /** Le righe del messaggio senza le partite di Noillirk che non contano (dall'intestazione alla prossima). */
@@ -356,8 +358,8 @@ function withoutIgnored(lines) {
  * Il messaggio sembra il risultato di un gioco? Serve solo per segnalare nel log i messaggi che
  * parseMessage() non ha riconosciuto (per esempio quando un gioco cambia il testo da condividere):
  * il nome di un gioco insieme a un numero da solo, a un punteggio o a una riga di quadrati, oppure
- * almeno due righe di quadrati. Le partite di Noillirk che non contano (Unlimited, Krillion-style)
- * non vengono segnalate, il resto del messaggio sì.
+ * almeno due righe di quadrati. Le partite di Noillirk che non contano (Unlimited, Draft,
+ * Krillion-style) non vengono segnalate, il resto del messaggio sì.
  * @param {string | null | undefined} text
  */
 export function looksLikeResult(text) {
