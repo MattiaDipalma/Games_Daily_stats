@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T12:00:17.513Z",
+  "updatedAt": "2026-12-03T12:01:51.638Z",
   "results": [
     {"puzzle":462,"player":"Dominic","score":170,"date":"2026-12-03","ts":1796276359,"grid":"🟥⬜⬜⬜⬜ [Top Hits]\n🟥🟩⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜🟩⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3A7040F6AD7A94A89F04"},
     {"puzzle":462,"player":"+41∙∙∙∙∙∙∙23","score":200,"date":"2026-12-03","ts":1796280323,"grid":"🟥🟥⬜⬜⬜ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"4AED39256CCFFD918E40"},
@@ -8,6 +8,9 @@
     {"puzzle":462,"player":"+41∙∙∙∙∙∙∙90","score":245,"date":"2026-12-03","ts":1796284643,"grid":"⬜🟥🟩⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟥🟩⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3BF8E62520E3EB5B8FDC"},
     {"puzzle":462,"player":"+41∙∙∙∙∙∙∙46","score":130,"date":"2026-12-03","ts":1796287978,"grid":"⬜⬜🟥🟥⬜ [Top Hits]\n⬜⬜⬜🟩⬛ [Pop]\n⬜⬜⬜⬜🟥 [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜🟥🟥 [EDM]","msgId":"3A1971E9C252A030E8E4"},
     {"puzzle":462,"player":"+41∙∙∙∙∙∙∙77","score":100,"date":"2026-12-03","ts":1796290150,"grid":"🟥🟥🟥🟥🟥 [Top Hits]\n⬜⬜⬜🟥🟥 [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3EB0595805FD3AF5BD9171"},
+    {"puzzle":462,"player":"flo","score":185,"date":"2026-12-03","ts":1796290890,"grid":"🟥🟥⬜⬜⬜ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜🟥⬜🟥⬜ [Rock]\n🟥🟩⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3EB0811E77B46B1E55D138"},
+    {"puzzle":462,"player":"Max","score":200,"date":"2026-12-03","ts":1796296008,"grid":"⬜⬜⬜⬜⬜ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3A391E53F020B28B7074"},
+    {"puzzle":462,"player":"Julian","score":185,"date":"2026-12-03","ts":1796296545,"grid":"⬜⬜🟥⬜⬜ [Top Hits]\n🟥🟩⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3A9F9540A9FD2E4FE720"},
     {"puzzle":461,"player":"flo","score":100,"date":"2026-12-02","ts":1796202288,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n⬜⬜🟥🟥⬜ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜⬜⬜🟨🟨 [Hip Hop]\n⬜⬜🟥🟥⬜ [EDM]","msgId":"3AF707755F5F7B96C017"},
     {"puzzle":461,"player":"Laura","score":360,"date":"2026-12-02","ts":1796202844,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n⬜🟥🟩⬛⬛ [Pop]\n⬜⬜⬜🟥⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3ACC9319C476E950CE4A"},
     {"puzzle":461,"player":"Max","score":220,"date":"2026-12-02","ts":1796204475,"grid":"⬜⬜⬜⬜⬜ [Top Hits]\n⬜⬜🟩⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜🟨🟩⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"4A6E3A362FC6656EDB8E"},
