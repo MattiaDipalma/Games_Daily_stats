@@ -1,7 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:02:12.859Z",
+  "updatedAt": "2026-12-03T11:37:09.093Z",
   "results": [
+    {"puzzle":141,"player":"Dominic","score":275,"date":"2026-12-03","ts":1796276166,"grid":"🏮🐟🐟🦑🫧⬛🦑","msgId":"3A88C86F8AC09DC99554"},
+    {"puzzle":141,"player":"flo","score":360,"date":"2026-12-03","ts":1796280038,"grid":"🦑🐟🫧🐟🦑🏮🏮","msgId":"3EB0416DBC8BB59FCF6C25"},
+    {"puzzle":141,"player":"Pierin","score":190,"date":"2026-12-03","ts":1796282117,"grid":"🦑🫧⬛⬛⬛🦑🦑","msgId":"3AB132E48E6B9168722A"},
     {"puzzle":140,"player":"Pierin","score":360,"date":"2026-12-02","ts":1796202197,"grid":"🦑🦑🏮🏮🦑🫧⬛","msgId":"3A19FEFF09E887E9D5C0"},
     {"puzzle":140,"player":"flo","score":440,"date":"2026-12-02","ts":1796202456,"grid":"🏮🦑🏮🦑🦑🐟🦑","msgId":"3A187ACB57AC44B4E946"},
     {"puzzle":140,"player":"Laura","score":385,"date":"2026-12-02","ts":1796204992,"grid":"🦑🦑🏮🐟🦑🐟🦑","msgId":"3EB005AC29D3B3F99666E3"},
@@ -9,6 +12,8 @@
     {"puzzle":140,"player":"+41∙∙∙∙∙∙∙70","score":335,"date":"2026-12-02","ts":1796212127,"grid":"🦑🦑🏮🦑🦑⬛🫧","msgId":"3EB0AEE954C9772B005CA3"},
     {"puzzle":140,"player":"+49∙∙∙∙∙∙∙∙∙26","score":210,"date":"2026-12-02","ts":1796212197,"grid":"🐟⬛🦑⬛🦑⬛🦑","msgId":"3A325044E6372276AF84"},
     {"puzzle":140,"player":"Fuldup","score":295,"date":"2026-12-02","ts":1796212872,"grid":"🦑🦑🏮⬛🦑⬛🐟","msgId":"3BE7202FCA9D38A86359"},
+    {"puzzle":140,"player":"Julian","score":440,"date":"2026-12-02","ts":1796244220,"grid":"🦑🏮🏮🐟🦑🦑🦑","msgId":"3A296E9DE7078D3D7BF1"},
+    {"puzzle":140,"player":"+41∙∙∙∙∙∙∙90","score":405,"date":"2026-12-02","ts":1796249102,"grid":"🏮🦑🏮🐟🐟🐟🏮","msgId":"3A802C94F9E500FAD830"},
     {"puzzle":139,"player":"Dominic","score":370,"date":"2026-12-01","ts":1796103465,"grid":"🦑🫧🦑🦑🦑🦑🦑","msgId":"3A9C399DD20D541BB638"},
     {"puzzle":139,"player":"Pierin","score":235,"date":"2026-12-01","ts":1796110091,"grid":"⬛🏮⬛🦑🐟⬛🦑","msgId":"3AF420457519500125C0"},
     {"puzzle":139,"player":"flo","score":270,"date":"2026-12-01","ts":1796110976,"grid":"🦑🐟⬛🦑🐟🐟🦑","msgId":"3A211AE2A4C83902B09D"},
