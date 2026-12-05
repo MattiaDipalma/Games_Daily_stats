@@ -1,7 +1,8 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T02:02:50.514Z",
+  "updatedAt": "2026-12-05T07:22:50.301Z",
   "results": [
+    {"puzzle":143,"player":"Dominic","score":315,"date":"2026-12-05","ts":1796454176,"grid":"🦑🏮🐟🫧🫧🦑🦑","msgId":"3A2C52CF1C9D370AED36"},
     {"puzzle":142,"player":"Dominic","score":410,"date":"2026-12-04","ts":1796362626,"grid":"🏮🏮🦑🦑⬛🦑🦑","msgId":"3AD68BAF508A2B96082E"},
     {"puzzle":142,"player":"flo","score":505,"date":"2026-12-04","ts":1796369679,"grid":"🌟🏮🏮🦑🦑🏮🐟","msgId":"3AF3BCD768986615787E"},
     {"puzzle":142,"player":"+41∙∙∙∙∙∙∙90","score":500,"date":"2026-12-04","ts":1796369777,"grid":"🌟🏮🏮🦑⬛🏮🏮","msgId":"3B5CADDB11139DDCCD2D"},
