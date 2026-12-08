@@ -118,10 +118,11 @@ function clean(r) {
  *
  * @param {ReturnType<typeof emptyData>} data
  * @param {Array<object>} incoming
- * @param {{ aliasMap?: Map<string, string> }} [opts]
+ * @param {{ aliasMap?: Map<string, string>, onlyNew?: boolean }} [opts]
+ *   onlyNew: aggiunge solo i risultati che mancano, senza modificare quelli già salvati
  * @returns {{ data: object, changed: boolean, added: object[], updated: object[] }}
  */
-export function mergeResults(data, incoming, { aliasMap } = {}) {
+export function mergeResults(data, incoming, { aliasMap, onlyNew = false } = {}) {
   const base = data && Array.isArray(data.results) ? data : emptyData();
   const before = JSON.stringify(base.results);
 
@@ -151,12 +152,18 @@ export function mergeResults(data, incoming, { aliasMap } = {}) {
 
   const added = [];
   const updated = [];
-  for (const raw of incoming) {
+  // ricontrollo: le pagine arrivano dal messaggio più recente al più vecchio; in ordine di
+  // invio, tra due messaggi nuovi dello stesso giocatore resta il primo (onlyNew salta il secondo)
+  const ordered = onlyNew ? [...incoming].sort((a, b) => (a?.ts ?? Infinity) - (b?.ts ?? Infinity)) : incoming;
+  for (const raw of ordered) {
     if (!isValid(raw)) continue;
     const r = clean({ ...raw, player: resolveName(raw.player, aliasMap) });
 
     // Modifica di un messaggio già registrato: sostituisce la vecchia versione.
     const sameMsg = r.msgId ? byMsgId.get(r.msgId) : undefined;
+    // onlyNew (ricontrollo della chat): si aggiungono solo i risultati mancanti, senza
+    // toccare quelli salvati (lo storico può avere un nome diverso o il testo pre-modifica)
+    if (onlyNew && (sameMsg || byKey.has(keyOf(r)))) continue;
     if (sameMsg) {
       const edited = { ...r, ts: sameMsg.ts ?? r.ts, date: sameMsg.date ?? r.date };
       if (JSON.stringify(clean(edited)) === JSON.stringify(sameMsg)) continue;

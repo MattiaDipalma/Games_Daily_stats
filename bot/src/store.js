@@ -23,8 +23,8 @@ export class LocalStore {
     }
   }
 
-  async merge(incoming, { aliasMap } = {}) {
-    const result = mergeResults(await this.load(), incoming, { aliasMap });
+  async merge(incoming, opts = {}) {
+    const result = mergeResults(await this.load(), incoming, opts);
     if (result.changed) {
       await mkdir(dirname(this.path), { recursive: true });
       const tmp = `${this.path}.tmp`;
@@ -101,10 +101,10 @@ export class GitHubStore {
     return (await this.loadWithSha()).data;
   }
 
-  async merge(incoming, { aliasMap } = {}) {
+  async merge(incoming, opts = {}) {
     for (let attempt = 1; ; attempt++) {
       const { data, sha } = await this.loadWithSha();
-      const result = mergeResults(data, incoming, { aliasMap });
+      const result = mergeResults(data, incoming, opts);
       if (!result.changed) return result;
 
       const body = {

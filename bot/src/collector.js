@@ -106,7 +106,7 @@ export class Collector {
    * Legge i risultati di un messaggio del gruppo (anche più giochi nello stesso messaggio).
    * @returns {Promise<object[]>} i risultati trovati
    */
-  async handleMessage(sock, msg, { edit = false } = {}) {
+  async handleMessage(sock, msg, { edit = false, rescan = false } = {}) {
     if (!msg?.key?.remoteJid?.endsWith('@g.us') || !msg.message) return [];
     if (this.groupJid && msg.key.remoteJid !== this.groupJid) return [];
 
@@ -118,7 +118,7 @@ export class Collector {
 
     if (!this.groupJid) {
       // gruppo non ancora noto: si tengono da parte solo i risultati
-      if (!this.groupLookupDone && this.held.length < 50000) this.held.push({ msg, edit });
+      if (!this.groupLookupDone && this.held.length < 50000) this.held.push({ msg, edit, rescan });
       return [];
     }
 
@@ -126,7 +126,7 @@ export class Collector {
     const date = localDate(ts, this.config.timeZone);
     const player = await this.senderName(sock, msg);
     if (unrecognized) {
-      await this.onUnrecognized({ player, text, ts, date });
+      await this.onUnrecognized({ player, text, ts, date, rescan });
       return [];
     }
     const results = [];
@@ -140,7 +140,7 @@ export class Collector {
         date,
         ...(msg.key.id ? { msgId: msg.key.id } : {}),
       };
-      await this.onResult(result, { edit });
+      await this.onResult(result, { edit, rescan });
       results.push(result);
     }
     return results;
@@ -152,7 +152,7 @@ export class Collector {
     this.groupLookupDone = true;
     const backlog = this.held;
     this.held = [];
-    for (const { msg, edit } of backlog) await this.handleMessage(sock, msg, { edit });
+    for (const { msg, edit, rescan } of backlog) await this.handleMessage(sock, msg, { edit, rescan });
   }
 
   /** Gestisce un aggiornamento di 'messages.update' (messaggio modificato). */

@@ -7,18 +7,24 @@
 
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { createInterface } from 'node:readline';
 import pino from 'pino';
 import qrcode from 'qrcode-terminal';
 import makeWASocket, {
   Browsers,
   DisconnectReason,
+  downloadAndProcessHistorySyncNotification,
   fetchLatestBaileysVersion,
+  getHistoryMsg,
+  proto,
   useMultiFileAuthState,
 } from 'baileys';
 import { Collector } from './collector.js';
 import { loadConfig } from './config.js';
 import { GAMES, GAME_NAMES, puzzleLabel } from './parser.js';
+import { Rescan, parseSince } from './rescan.js';
 import { createStores } from './store.js';
+import { formatReport, verifyResults } from './verify.js';
 
 const config = loadConfig();
 const stores = createStores(config);
@@ -34,6 +40,8 @@ const contactsFile = resolve(config.stateDir, 'contacts.json');
 const pendingFile = resolve(config.stateDir, 'pending.json');
 // messaggi che sembrano risultati ma che il bot non ha riconosciuto (un messaggio per riga)
 const unrecognizedFile = resolve(config.stateDir, 'non-riconosciuti.log');
+// ultimo messaggio del gruppo: da qui parte il comando "ricontrolla"
+const lastMessageFile = resolve(config.stateDir, 'last-message.json');
 
 /** chiave → risultato da salvare (con il campo "game") */
 const pending = new Map();
@@ -41,8 +49,21 @@ const pendingKey = (r) => `${r.game}\u0000${r.msgId ?? `${r.player}#${r.puzzle}`
 
 const collector = new Collector({
   config,
-  onResult: async (result, { edit }) => {
+  onResult: async (result, { edit, rescan: fromRescan }) => {
     if (result.date < config.startDate) return; // prima dell'inizio delle statistiche
+    if (fromRescan) {
+      rescan.record(result); // per la verifica finale
+      // dal ricontrollo: si salva solo se manca (vedi mergeResults onlyNew), e non
+      // sostituisce un risultato arrivato dal vivo ancora in attesa
+      const key = pendingKey(result);
+      if (!pending.has(key)) pending.set(key, { ...result, rescan: true });
+      if (!rescan.active) {
+        // pagina arrivata dopo la fine del ricontrollo: si salva come un risultato normale
+        await savePending().catch(() => {});
+        scheduleFlush();
+      }
+      return;
+    }
     pending.set(pendingKey(result), result);
     log(
       `📥 ${edit ? '(modificato) ' : ''}${puzzleLabel(result.game, result.puzzle)} – ${result.player}: ${result.score}`,
@@ -52,14 +73,62 @@ const collector = new Collector({
   },
   // Un gioco ha cambiato il testo da condividere? Il messaggio finisce nel log e in
   // state/non-riconosciuti.log, così si vede subito cosa è arrivato.
-  onUnrecognized: async ({ player, text, ts, date }) => {
+  onUnrecognized: async ({ player, text, ts, date, rescan: fromRescan }) => {
     if (date < config.startDate) return;
+    // dal ricontrollo: già nel log quando era arrivato, si mostra solo nella verifica finale
+    if (fromRescan) return rescan.recordUnrecognized({ player, date, text });
     const oneLine = text.replace(/\s*\n\s*/g, ' ⏎ ').slice(0, 400);
     log(`❓ Sembra un risultato ma non lo riconosco – ${player}: ${oneLine}`);
     const row = { at: new Date(ts * 1000).toISOString(), player, text: text.slice(0, 2000) };
     await appendFile(unrecognizedFile, JSON.stringify(row) + '\n').catch(() => {});
   },
 });
+
+const rescan = new Rescan({
+  getGroupJid: () => collector.groupJid,
+  timeZone: config.timeZone,
+  log,
+  onDone: async ({ since, messages, results, unrecognized }) => {
+    await savePending().catch(() => {});
+    if (pending.size === 0) {
+      log('💾 Nessun risultato da salvare.');
+    } else {
+      clearTimeout(flushTimer);
+      await flush().catch(() => {});
+    }
+    if (!messages) return log('🔍 Nessun messaggio riletto: non c’è niente da confrontare con il sito.');
+    await verifyOnSite(results, { since, unrecognized });
+  },
+});
+
+/** Rilegge i file del sito e li confronta con i risultati trovati dal ricontrollo. */
+async function verifyOnSite(results, { since, unrecognized }) {
+  const savedByGame = {};
+  for (const game of GAMES) {
+    try {
+      savedByGame[game] = await stores[game].load();
+    } catch (err) {
+      log(`⚠️  Impossibile leggere ${GAME_NAMES[game]} da ${stores[game].name}: ${err.message}`);
+      log('   Verifica annullata: riprova più tardi.');
+      return;
+    }
+  }
+  const report = verifyResults(results, savedByGame, { aliasMap: config.aliasMap, since });
+  // salvataggio fallito: i risultati restano in coda e il bot riprova da solo
+  const queued = new Set([...pending.values()].map((r) => `${r.game}\u0000${r.msgId}`));
+  const isQueued = (r) => queued.has(`${r.game}\u0000${r.msgId}`);
+  const recent = unrecognized.filter((m) => m.date >= since);
+  for (const line of formatReport(report, { since, unrecognized: recent, isQueued })) log(line);
+}
+
+let lastMessageSaveTimer = null;
+function observeGroupMessage(msg) {
+  if (!rescan.observe(msg)) return;
+  clearTimeout(lastMessageSaveTimer);
+  lastMessageSaveTimer = setTimeout(() => {
+    writeFile(lastMessageFile, JSON.stringify(rescan.newest, null, 2)).catch(() => {});
+  }, 2000);
+}
 
 async function readJson(file, fallback) {
   try {
@@ -124,10 +193,18 @@ function scheduleFlush(delay = config.flushDelayMs) {
 }
 
 async function flushGame(game, batch) {
-  const { changed, added, updated } = await stores[game].merge(
-    batch.map(([, r]) => r),
-    { aliasMap: config.aliasMap },
-  );
+  const live = batch.filter(([, r]) => !r.rescan).map(([, r]) => r);
+  const rescanned = batch.filter(([, r]) => r.rescan).map(([, r]) => r);
+  let changed = false;
+  const added = [];
+  const updated = [];
+  for (const [list, onlyNew] of [[live, false], [rescanned, true]]) {
+    if (!list.length) continue;
+    const res = await stores[game].merge(list, { aliasMap: config.aliasMap, onlyNew });
+    changed ||= res.changed;
+    added.push(...res.added);
+    updated.push(...res.updated);
+  }
   for (const [key, r] of batch) if (pending.get(key) === r) pending.delete(key);
   log(
     changed
@@ -165,6 +242,8 @@ async function flush() {
 // Connessione a WhatsApp
 
 let retries = 0;
+/** connessione attiva (null mentre è scollegato) */
+let currentSock = null;
 
 async function connect() {
   const { state, saveCreds } = await useMultiFileAuthState(config.authDir);
@@ -217,11 +296,14 @@ async function connect() {
 
     if (connection === 'open') {
       retries = 0;
+      currentSock = sock;
       log(`✅ Collegato a WhatsApp come ${sock.user?.name ?? sock.user?.id}`);
       await resolveGroup(sock);
     }
 
     if (connection === 'close') {
+      if (currentSock === sock) currentSock = null;
+      rescan.finish('connessione chiusa');
       const code = lastDisconnect?.error?.output?.statusCode;
       if (code === DisconnectReason.loggedOut) {
         log('🚪 Il dispositivo è stato scollegato da WhatsApp.');
@@ -239,18 +321,90 @@ async function connect() {
   sock.ev.on('contacts.upsert', rememberContacts);
   sock.ev.on('contacts.update', rememberContacts);
 
-  sock.ev.on('messaging-history.set', async ({ messages, contacts }) => {
+  sock.ev.on('messaging-history.set', async ({ messages, contacts, syncType }) => {
     rememberContacts(contacts);
-    for (const msg of messages ?? []) await collector.handleMessage(sock, msg);
+    // le risposte al ricontrollo si leggono da messages.upsert (vedi readOnDemandHistory)
+    if (syncType === proto.HistorySync.HistorySyncType.ON_DEMAND) return;
+    for (const msg of messages ?? []) {
+      await collector.handleMessage(sock, msg);
+      observeGroupMessage(msg);
+    }
   });
 
   sock.ev.on('messages.upsert', async ({ messages }) => {
-    for (const msg of messages ?? []) await collector.handleMessage(sock, msg);
+    for (const msg of messages ?? []) {
+      if (await readOnDemandHistory(sock, msg)) continue;
+      await collector.handleMessage(sock, msg);
+      observeGroupMessage(msg);
+    }
   });
 
   sock.ev.on('messages.update', async (updates) => {
     for (const u of updates ?? []) await collector.handleUpdate(sock, u);
   });
+}
+
+// ---------------------------------------------------------------------------
+// Comandi da scrivere nel terminale mentre il bot è acceso
+
+function printHelp() {
+  log('⌨️  Comandi:');
+  log('   ricontrolla        rilegge tutta la chat (dal ' + config.startDate + ') e salva i risultati persi');
+  log('   ricontrolla 7      rilegge solo gli ultimi 7 giorni');
+  log('   ricontrolla 20/11  rilegge fino al 20 novembre (anche 20.11.2026 o 2026-11-20)');
+  log('   Alla fine salva i risultati mancanti e controlla che tutti siano sul sito.');
+  log('   aiuto              mostra questo elenco');
+}
+
+function handleCommand(line) {
+  const [cmd, ...args] = line.trim().toLowerCase().split(/\s+/);
+  if (!cmd) return;
+  if (cmd === 'ricontrolla' || cmd === 'rescan') {
+    const parsed = parseSince(args, {
+      now: Math.floor(Date.now() / 1000),
+      timeZone: config.timeZone,
+      startDate: config.startDate,
+    });
+    if (parsed.error) return log(`⚠️  ${parsed.error} Uso: ricontrolla [giorni | data], es. "ricontrolla 20/11"`);
+    if (parsed.note) log(`ℹ️  ${parsed.note}`);
+    rescan.start(currentSock, { since: parsed.since });
+    return;
+  }
+  if (cmd === 'aiuto' || cmd === 'help' || cmd === '?') return printHelp();
+  log(`❔ Comando sconosciuto: "${cmd}". Scrivi "aiuto" per l'elenco.`);
+}
+
+function listenForCommands() {
+  if (!process.stdin.isTTY) return; // avviato senza terminale: niente comandi
+  const rl = createInterface({ input: process.stdin });
+  rl.on('line', (line) => {
+    try {
+      handleCommand(line);
+    } catch (err) {
+      log('⚠️  Comando non riuscito:', err?.message ?? err);
+    }
+  });
+  rl.on('close', () => shutdown('Ctrl+D'));
+}
+
+/**
+ * Risposta del telefono al ricontrollo. Si scarica qui e non da 'messaging-history.set'
+ * perché Baileys lì toglie i messaggi già visti in questa connessione: un secondo
+ * "ricontrolla" riceverebbe pagine vuote.
+ * @returns {Promise<boolean>} true se il messaggio era una risposta al ricontrollo
+ */
+async function readOnDemandHistory(sock, msg) {
+  if (!msg?.key?.fromMe) return false;
+  const notification = getHistoryMsg(msg.message);
+  if (notification?.syncType !== proto.HistorySync.HistorySyncType.ON_DEMAND) return false;
+  try {
+    const data = await downloadAndProcessHistorySyncNotification(notification, {});
+    for (const m of data.messages ?? []) await collector.handleMessage(sock, m, { rescan: true });
+    rescan.onHistory(data);
+  } catch (err) {
+    log('⚠️  Impossibile leggere la risposta del telefono:', err.message);
+  }
+  return true;
 }
 
 function fatal(err) {
@@ -270,6 +424,8 @@ async function main() {
   collector.rememberContacts(
     Object.entries(await readJson(contactsFile, {})).map(([id, c]) => ({ id, ...c })),
   );
+  const lastMessage = await readJson(lastMessageFile, null);
+  if (lastMessage?.key?.id) rescan.newest = lastMessage;
   for (const r of await readJson(pendingFile, [])) if (GAMES.includes(r.game)) pending.set(pendingKey(r), r);
 
   log(`🎮 Games Daily stats bot – gruppo "${config.groupJid ?? config.groupName}"`);
@@ -296,6 +452,8 @@ async function main() {
 
   log('   Connessione a WhatsApp…');
   await connect();
+  listenForCommands();
+  log('   Scrivi "ricontrolla" per rileggere la chat e recuperare i risultati persi ("aiuto" per i comandi).');
 }
 
 main().catch(fatal);

@@ -43,6 +43,7 @@ test('legge un risultato dal gruppo', async () => {
       date: '2026-10-03',
       msgId: 'MSG1',
       edit: false,
+      rescan: false,
     },
   );
 });
@@ -239,7 +240,7 @@ test('segnala i messaggi che sembrano risultati ma non vengono riconosciuti', as
   // negli altri gruppi non si guarda nemmeno
   await collector.handleMessage(sock, groupMsg(odd, { remoteJid: 'altro@g.us', id: 'MSG4' }));
 
-  assert.deepEqual(unrecognized, [{ player: 'Dani', text: odd, ts: 1791040000, date: '2026-10-03' }]);
+  assert.deepEqual(unrecognized, [{ player: 'Dani', text: odd, ts: 1791040000, date: '2026-10-03', rescan: false }]);
   assert.equal(results.length, 1);
 });
 
@@ -266,4 +267,10 @@ test('Noillirk dal gruppo: punti dai cerchi; la versione Krillion-style non cont
     [['noillirk', 37, 1300, grid, 'Nils', '2026-10-03', 'MSG1']],
   );
   assert.deepEqual(unrecognized, []);
+});
+
+test('i messaggi del ricontrollo sono segnalati come tali', async () => {
+  const { collector, results, sock } = setup();
+  await collector.handleMessage(sock, groupMsg(RESULT), { rescan: true });
+  assert.equal(results[0].rescan, true);
 });
