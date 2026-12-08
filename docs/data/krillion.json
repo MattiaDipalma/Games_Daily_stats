@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T09:47:53.014Z",
+  "updatedAt": "2026-12-08T15:47:08.738Z",
   "results": [
     {"puzzle":146,"player":"Dominic","score":415,"date":"2026-12-08","ts":1796708136,"grid":"🦑🏮🦑🐟🦑🦑🦑","msgId":"3AE0ECCDE36FE9EE16FC"},
     {"puzzle":146,"player":"flo","score":415,"date":"2026-12-08","ts":1796712107,"grid":"🦑🏮🦑🦑🦑🐟🦑","msgId":"3EB050170B0B686C53ABC9"},
@@ -10,6 +10,7 @@
     {"puzzle":146,"player":"Pierin","score":410,"date":"2026-12-08","ts":1796719917,"grid":"🦑🏮🏮⬛🦑🦑🦑","msgId":"3AD3233AB91689D40543"},
     {"puzzle":146,"player":"+41∙∙∙∙∙∙∙70","score":300,"date":"2026-12-08","ts":1796721761,"grid":"🫧🦑🦑⬛🏮🏮⬛","msgId":"3EB04F0B34BB6BB13D9CD8"},
     {"puzzle":146,"player":"Fuldup","score":325,"date":"2026-12-08","ts":1796723212,"grid":"🫧🌟🫧⬛🏮🦑🦑","msgId":"3B71757BF4F7DEFF1D81"},
+    {"puzzle":146,"player":"Max","score":460,"date":"2026-12-08","ts":1796744768,"grid":"🏮🏮🦑⬛🏮🏮🦑","msgId":"3AA29D9C8BFF0BED1F7A"},
     {"puzzle":145,"player":"Dominic","score":220,"date":"2026-12-07","ts":1796621930,"grid":"🐟🐟🦑🦑🐟⬛🫧","msgId":"3ADBC5AFB26801EE1D11"},
     {"puzzle":145,"player":"flo","score":395,"date":"2026-12-07","ts":1796631710,"grid":"🦑🦑🦑🫧🦑🦑🏮","msgId":"3EB047C3D33C2C2CA323BB"},
     {"puzzle":145,"player":"+41∙∙∙∙∙∙∙90","score":410,"date":"2026-12-07","ts":1796634267,"grid":"🦑🐟🦑🦑🏮🐟🏮","msgId":"3BA7FF0F8DA2BFEBC2D6"},
