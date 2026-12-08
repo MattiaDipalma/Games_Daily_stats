@@ -163,3 +163,39 @@ test('describeChanges', () => {
   assert.equal(describeChanges('noillirk', [r('Nils', 37, 1300)], []), 'Noillirk #37: Nils 1300');
   assert.match(describeChanges('krillion', [r('A', 1, 1), r('B', 2, 2)], []), /^Krillion 2 puzzle/);
 });
+
+test('mergeResults onlyNew: aggiunge solo i mancanti, non rinomina né sostituisce', async () => {
+  const { mergeResults, emptyData } = await import('../src/stats.js');
+  const saved = mergeResults(emptyData(), [
+    { puzzle: 80, player: 'Max', score: 300, ts: 100, date: '2026-11-10', msgId: 'M1' },
+  ]).data;
+  const res = mergeResults(
+    saved,
+    [
+      // stesso messaggio con il nome dal numero: non deve rinominare
+      { puzzle: 80, player: '+41∙∙∙∙∙∙∙23', score: 300, ts: 100, date: '2026-11-10', msgId: 'M1' },
+      // stesso giocatore e puzzle, messaggio più vecchio: non deve sostituire
+      { puzzle: 80, player: 'Max', score: 100, ts: 50, date: '2026-11-10', msgId: 'M0' },
+      // risultato perso: va aggiunto
+      { puzzle: 81, player: 'Max', score: 250, ts: 200, date: '2026-11-11', msgId: 'M2' },
+    ],
+    { onlyNew: true },
+  );
+  assert.deepEqual(res.updated, []);
+  assert.deepEqual(res.added.map((r) => r.msgId), ['M2']);
+  assert.deepEqual(res.data.results.map((r) => [r.puzzle, r.player, r.score]), [[81, 'Max', 250], [80, 'Max', 300]]);
+});
+
+test('mergeResults onlyNew: tra messaggi nuovi dello stesso giocatore vale il primo, in qualsiasi ordine arrivino', () => {
+  // il ricontrollo legge le pagine dal più recente al più vecchio
+  const res = mergeResults(
+    emptyData(),
+    [
+      { puzzle: 140, player: 'Anna', score: 300, ts: 2000, date: '2026-11-30', msgId: 'M2' },
+      { puzzle: 140, player: 'Anna', score: 200, ts: 1000, date: '2026-11-30', msgId: 'M1' },
+    ],
+    { onlyNew: true },
+  );
+  assert.deepEqual(res.data.results.map((r) => [r.msgId, r.score]), [['M1', 200]]);
+  assert.deepEqual(res.added.map((r) => r.msgId), ['M1']);
+});
