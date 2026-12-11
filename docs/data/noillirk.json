@@ -1,8 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T09:49:20.765Z",
+  "updatedAt": "2026-12-11T22:13:51.868Z",
   "results": [
     {"puzzle":58,"player":"Clà Cotti","score":1815,"date":"2026-12-11","ts":1796981880,"grid":"🟡🟡🟡🟡🟡🟠🟣🟡🟠⚪","msgId":"3EB002214567073844AA64"},
+    {"puzzle":58,"player":"Julian","score":1930,"date":"2026-12-11","ts":1797010054,"grid":"🟡🟡🟡🟡🟡🟡🟡⚪🟠🟣","msgId":"3A93D846A3A00700156A"},
+    {"puzzle":58,"player":"+41∙∙∙∙∙∙∙70","score":1105,"date":"2026-12-11","ts":1797013410,"grid":"🟡🟡🟡⚫⚫🟠🟣⚪🟠⚫","msgId":"3EB02EA0F9BD9F435FADA6"},
     {"puzzle":57,"player":"Clà Cotti","score":1525,"date":"2026-12-10","ts":1796887305,"grid":"🟡🟡🟡🔵🟠🟣🟠🟣⚫🟡","msgId":"3EB00F6B86193DACA78743"},
     {"puzzle":57,"player":"flo","score":2150,"date":"2026-12-10","ts":1796898703,"grid":"🟡🟡🟡⚫🟠🟡🟡🟡🟠🟡","msgId":"3EB0EE4C602240D9EF206E"},
     {"puzzle":57,"player":"+41∙∙∙∙∙∙∙46","score":1875,"date":"2026-12-10","ts":1796899583,"grid":"🟠⚫🟡⚫🟡🟡🟡🟡🟠🟣","msgId":"3EB02D05648429D23E9200"},
