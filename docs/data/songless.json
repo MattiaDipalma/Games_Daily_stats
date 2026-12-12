@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T18:39:13.873Z",
+  "updatedAt": "2026-12-12T19:52:45.305Z",
   "results": [
     {"puzzle":471,"player":"+41∙∙∙∙∙∙∙90","score":195,"date":"2026-12-12","ts":1797065951,"grid":"⬜⬜⬜🟥🟥 [Top Hits]\n⬜🟩⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜🟥⬜🟥🟩 [EDM]","msgId":"3B3D45BF5A6BDC19B55B"},
     {"puzzle":471,"player":"flo","score":145,"date":"2026-12-12","ts":1797069708,"grid":"🟥🟥⬜⬜⬜ [Top Hits]\n⬜⬜⬜⬜⬜ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟥🟩⬛⬛⬛ [Hip Hop]\n⬜🟥🟩⬛⬛ [EDM]","msgId":"4A66036B8493CDB88A35"},
@@ -8,6 +8,7 @@
     {"puzzle":471,"player":"Laura","score":360,"date":"2026-12-12","ts":1797080184,"grid":"⬜⬜🟩⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3A447C28AD2E3661648A"},
     {"puzzle":471,"player":"Dominic","score":85,"date":"2026-12-12","ts":1797089055,"grid":"🟥⬜⬜⬜🟥 [Top Hits]\n⬜⬜⬜⬜⬜ [Pop]\n⬜🟥⬜⬜⬜ [Rock]\n⬜🟩⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3A95B673B625C7E4B2DE"},
     {"puzzle":471,"player":"Clà Cotti","score":205,"date":"2026-12-12","ts":1797100604,"grid":"⬜🟩⬛⬛⬛ [Top Hits]\n⬜⬜⬜⬜⬜ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜⬜🟩⬛⬛ [Hip Hop]\n⬜⬜🟩⬛⬛ [EDM]","msgId":"3AEC692B3D87E04449BE"},
+    {"puzzle":471,"player":"Fuldup","score":285,"date":"2026-12-12","ts":1797105104,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜🟩⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3BAE88557E2A2ACF6BAE"},
     {"puzzle":470,"player":"Dominic","score":110,"date":"2026-12-11","ts":1796968477,"grid":"⬜⬜⬜⬜🟩 [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜🟥⬜ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3EB0EA648A6F4027CB6ADD"},
     {"puzzle":470,"player":"+41∙∙∙∙∙∙∙90","score":160,"date":"2026-12-11","ts":1796973858,"grid":"⬜⬜⬜⬜🟥 [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n⬜⬜🟩⬛⬛ [EDM]","msgId":"3BC3FF7D689D607ABA09"},
     {"puzzle":470,"player":"flo","score":245,"date":"2026-12-11","ts":1796974599,"grid":"⬜⬜⬜⬜🟥 [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜🟩⬛⬛⬛ [Rock]\n⬜⬜⬜🟥⬜ [Hip Hop]\n⬜🟥🟩⬛⬛ [EDM]","msgId":"3EB0C841BB52C41E218A03"},
