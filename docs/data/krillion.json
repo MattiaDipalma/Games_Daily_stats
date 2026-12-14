@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T14:21:53.198Z",
+  "updatedAt": "2026-12-14T15:28:05.189Z",
   "results": [
     {"puzzle":152,"player":"Pierin","score":380,"date":"2026-12-14","ts":1797230435,"grid":"🦑🐟🏮🏮🦑⬛🦑","msgId":"3A314CAED72219C1E6A0"},
     {"puzzle":152,"player":"Nic","score":420,"date":"2026-12-14","ts":1797231163,"grid":"🏮🦑🦑🏮🦑🫧🦑","msgId":"3AAB3779ABD49F3B513D"},
@@ -9,6 +9,7 @@
     {"puzzle":152,"player":"+41∙∙∙∙∙∙∙90","score":380,"date":"2026-12-14","ts":1797242493,"grid":"🐟🏮🦑🏮🦑⬛🦑","msgId":"3BB237190682CA4303BE"},
     {"puzzle":152,"player":"+41∙∙∙∙∙∙∙70","score":310,"date":"2026-12-14","ts":1797256617,"grid":"🫧🏮⬛🏮🦑🫧🦑","msgId":"3EB0AC28ACAF91FFB1D39B"},
     {"puzzle":152,"player":"Fuldup","score":325,"date":"2026-12-14","ts":1797258052,"grid":"🐟🦑🦑🏮🦑⬛🐟","msgId":"3B2CC20ED2C229709667"},
+    {"puzzle":152,"player":"Julian","score":445,"date":"2026-12-14","ts":1797262024,"grid":"🦑🦑🦑🏮🦑🦑🦑","msgId":"3A1769B1FCD3154C5D06"},
     {"puzzle":151,"player":"Pierin","score":190,"date":"2026-12-13","ts":1797152526,"grid":"🐟🦑🫧🐟⬛⬛🦑","msgId":"3A636CCDCB3C33C8152B"},
     {"puzzle":151,"player":"Clà Cotti","score":245,"date":"2026-12-13","ts":1797157347,"grid":"🫧🦑⬛🐟🏮🐟🐟","msgId":"3A9EAD3F26F1489DD56D"},
     {"puzzle":151,"player":"Dominic","score":240,"date":"2026-12-13","ts":1797158896,"grid":"🦑🦑⬛🐟🐟⬛🦑","msgId":"3A4E98C3C8CE1883230F"},
