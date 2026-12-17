@@ -1,11 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T08:05:20.703Z",
+  "updatedAt": "2026-12-17T13:20:10.922Z",
   "results": [
     {"puzzle":476,"player":"+41∙∙∙∙∙∙∙90","score":285,"date":"2026-12-17","ts":1797489097,"grid":"🟥⬜🟥🟥⬜ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜🟩⬛⬛⬛ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3BF861F6EB8111B12E01"},
     {"puzzle":476,"player":"martina","score":220,"date":"2026-12-17","ts":1797490123,"grid":"⬜🟥🟩⬛⬛ [Top Hits]\n⬜⬜🟩⬛⬛ [Pop]\n⬜⬜🟩⬛⬛ [Rock]\n⬜⬜⬜🟩⬛ [Hip Hop]\n⬜⬜⬜⬜🟩 [EDM]","msgId":"3AFDB2E739676986C387"},
     {"puzzle":476,"player":"Dominic","score":230,"date":"2026-12-17","ts":1797492832,"grid":"⬜⬜🟩⬛⬛ [Top Hits]\n🟥⬜⬜⬜⬜ [Pop]\n⬜🟩⬛⬛⬛ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n⬜🟩⬛⬛⬛ [EDM]","msgId":"3A9DB4D2D4179373037B"},
     {"puzzle":476,"player":"+41∙∙∙∙∙∙∙23","score":265,"date":"2026-12-17","ts":1797493379,"grid":"🟥⬜🟩⬛⬛ [Top Hits]\n⬜⬜🟩⬛⬛ [Pop]\n⬜⬜🟩⬛⬛ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n⬜🟩⬛⬛⬛ [EDM]","msgId":"4ACACBB89D48A7079C79"},
+    {"puzzle":476,"player":"Laura","score":445,"date":"2026-12-17","ts":1797505034,"grid":"⬜⬜🟩⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜🟩⬛⬛⬛ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3C2B46653A8416FE6DB6"},
+    {"puzzle":476,"player":"flo","score":360,"date":"2026-12-17","ts":1797512862,"grid":"⬜⬜🟩⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n🟩⬛⬛⬛⬛ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3EB0E818745825FF27AC99"},
     {"puzzle":475,"player":"+41∙∙∙∙∙∙∙23","score":345,"date":"2026-12-16","ts":1797403877,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n⬜🟥⬜⬜⬜ [Pop]\n🟥⬜🟩⬛⬛ [Rock]\n⬜🟩⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"4A2A3151A859A6C44FC7"},
     {"puzzle":475,"player":"+41∙∙∙∙∙∙∙90","score":300,"date":"2026-12-16","ts":1797406081,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n⬜⬜⬜⬜⬜ [Pop]\n⬜⬜⬜⬜🟥 [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3BFF18767A81A8985742"},
     {"puzzle":475,"player":"flo","score":270,"date":"2026-12-16","ts":1797406974,"grid":"🟥⬜⬜⬜⬜ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜🟩 [Rock]\n⬜🟥🟩⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3A747F11A8FC0CA15B98"},
