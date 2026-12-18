@@ -1,12 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T13:06:29.721Z",
+  "updatedAt": "2026-12-18T21:48:34.665Z",
   "results": [
     {"puzzle":477,"player":"+41∙∙∙∙∙∙∙23","score":420,"date":"2026-12-18","ts":1797582690,"grid":"⬜🟨🟩⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜🟩⬛⬛ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"4AEE3B15B4AF70C6D8B0"},
     {"puzzle":477,"player":"+41∙∙∙∙∙∙∙90","score":330,"date":"2026-12-18","ts":1797582998,"grid":"⬜🟨🟨🟩⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜🟥🟥🟥 [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3B5A4EFB5006964C5EC9"},
     {"puzzle":477,"player":"Dominic","score":330,"date":"2026-12-18","ts":1797584343,"grid":"⬜⬜🟨🟩⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜🟨 [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3AFC127C5D08791FE75E"},
     {"puzzle":477,"player":"Laura","score":460,"date":"2026-12-18","ts":1797586423,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜🟩⬛⬛ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3A25492DEA6193A2B94B"},
     {"puzzle":477,"player":"flo","score":295,"date":"2026-12-18","ts":1797586493,"grid":"⬜🟩⬛⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n🟥🟥⬜⬜🟩 [EDM]","msgId":"3EB086DA32BBCC606BE092"},
+    {"puzzle":477,"player":"Annör","score":350,"date":"2026-12-18","ts":1797622562,"grid":"🟥🟨🟩⬛⬛ [Top Hits]\n🟥🟥🟩⬛⬛ [Pop]\n⬜⬜🟩⬛⬛ [Rock]\n🟥🟩⬛⬛⬛ [Hip Hop]\n🟨🟩⬛⬛⬛ [EDM]","msgId":"3EB0287C6DEF2AF912EB69"},
+    {"puzzle":477,"player":"martina","score":225,"date":"2026-12-18","ts":1797626816,"grid":"⬜🟩⬛⬛⬛ [Top Hits]\n🟥⬜⬜⬜🟩 [Pop]\n⬜⬜⬜🟩⬛ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3A3A00CC7E63AD256DD4"},
     {"puzzle":476,"player":"+41∙∙∙∙∙∙∙90","score":285,"date":"2026-12-17","ts":1797489097,"grid":"🟥⬜🟥🟥⬜ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜🟩⬛⬛⬛ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n🟩⬛⬛⬛⬛ [EDM]","msgId":"3BF861F6EB8111B12E01"},
     {"puzzle":476,"player":"martina","score":220,"date":"2026-12-17","ts":1797490123,"grid":"⬜🟥🟩⬛⬛ [Top Hits]\n⬜⬜🟩⬛⬛ [Pop]\n⬜⬜🟩⬛⬛ [Rock]\n⬜⬜⬜🟩⬛ [Hip Hop]\n⬜⬜⬜⬜🟩 [EDM]","msgId":"3AFDB2E739676986C387"},
     {"puzzle":476,"player":"Dominic","score":230,"date":"2026-12-17","ts":1797492832,"grid":"⬜⬜🟩⬛⬛ [Top Hits]\n🟥⬜⬜⬜⬜ [Pop]\n⬜🟩⬛⬛⬛ [Rock]\n⬜⬜⬜⬜⬜ [Hip Hop]\n⬜🟩⬛⬛⬛ [EDM]","msgId":"3A9DB4D2D4179373037B"},
