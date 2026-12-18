@@ -1,8 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T13:15:17.000Z",
+  "updatedAt": "2026-12-18T21:48:37.116Z",
   "results": [
     {"puzzle":65,"player":"flo","score":1900,"date":"2026-12-18","ts":1797586681,"grid":"🟡🟡🟡🟡🟡🟣🟠🟠🔵🟡","msgId":"3EB0353ADAF6C6A82BA879"},
+    {"puzzle":65,"player":"Annör","score":2350,"date":"2026-12-18","ts":1797623003,"grid":"🟡🟡🟡🟡🟡🟣🟡🟡🟡🟡","msgId":"3EB03DE9FADAF43FB00B8D"},
     {"puzzle":62,"player":"flo","score":2080,"date":"2026-12-15","ts":1797322997,"grid":"🟡🟡🟠🟡🟡🟡⚪🟡🟠🟡","msgId":"3A54DBF389F162C4B92B"},
     {"puzzle":62,"player":"Julian","score":2250,"date":"2026-12-15","ts":1797327079,"grid":"🟡🟡🟡🟡🟡🟠🟡🟠🟠🟡","msgId":"3A2EF2F7303F08FC264A"},
     {"puzzle":62,"player":"+41∙∙∙∙∙∙∙70","score":1900,"date":"2026-12-15","ts":1797329991,"grid":"🟡🟡🟡🟡🟡🟡🔵🟠🔵🟡","msgId":"3EB0B07F61F81AD970E70A"},
