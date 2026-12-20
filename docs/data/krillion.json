@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T09:48:57.038Z",
+  "updatedAt": "2026-12-20T10:06:38.535Z",
   "results": [
     {"puzzle":158,"player":"Malena","score":330,"date":"2026-12-20","ts":1797758448,"grid":"🦑🦑🐟🏮🫧🏮⬛","msgId":"3AE72332213800FB374A"},
     {"puzzle":158,"player":"Dominic","score":300,"date":"2026-12-20","ts":1797758678,"grid":"🫧🏮🦑🐟🐟⬛🏮","msgId":"3A74340BB5D493888696"},
+    {"puzzle":158,"player":"+41∙∙∙∙∙∙∙70","score":355,"date":"2026-12-20","ts":1797760822,"grid":"⬛🏮🦑🫧🐟🏮🏮","msgId":"3EB08A070477927D24E6AE"},
     {"puzzle":157,"player":"Dominic","score":355,"date":"2026-12-19","ts":1797666091,"grid":"🏮🦑⬛🦑🦑🐟🦑","msgId":"3A75DCF11208C4B1377F"},
     {"puzzle":157,"player":"+41∙∙∙∙∙∙∙90","score":430,"date":"2026-12-19","ts":1797687634,"grid":"🦑🐟🦑🏮🌟🏮🫧","msgId":"3A31F255F52167238430"},
     {"puzzle":157,"player":"Laura","score":420,"date":"2026-12-19","ts":1797691694,"grid":"🦑🏮🦑🫧🦑🏮🦑","msgId":"3C54D871B53FE587D2E2"},
