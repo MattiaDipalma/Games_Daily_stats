@@ -1,7 +1,8 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T13:50:04.405Z",
+  "updatedAt": "2026-12-24T08:48:03.153Z",
   "results": [
+    {"puzzle":483,"player":"Dominic","score":90,"date":"2026-12-24","ts":1798100609,"grid":"🟥⬜🟩⬛⬛ [Top Hits]\n⬜⬜⬜⬜⬜ [Pop]\n🟥⬜⬜🟩⬛ [Rock]\n⬜🟥⬜⬜⬜ [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3A3E3B8882CCA7BE476E"},
     {"puzzle":482,"player":"+41∙∙∙∙∙∙∙90","score":200,"date":"2026-12-23","ts":1798016190,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n🟩⬛⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n🟥🟥🟥⬜⬜ [Hip Hop]\n⬜⬜⬜🟥🟥 [EDM]","msgId":"3B2F636913AA5DE59D63"},
     {"puzzle":482,"player":"Laura","score":315,"date":"2026-12-23","ts":1798016391,"grid":"🟩⬛⬛⬛⬛ [Top Hits]\n⬜🟩⬛⬛⬛ [Pop]\n🟥⬜🟥⬜⬜ [Rock]\n🟩⬛⬛⬛⬛ [Hip Hop]\n⬜⬜⬜🟩⬛ [EDM]","msgId":"3A9584A99FF81CF1F3D1"},
     {"puzzle":482,"player":"Dominic","score":115,"date":"2026-12-23","ts":1798016643,"grid":"🟥🟥🟥🟩⬛ [Top Hits]\n⬜🟩⬛⬛⬛ [Pop]\n⬜⬜⬜⬜⬜ [Rock]\n⬜⬜⬜⬜🟥 [Hip Hop]\n⬜⬜⬜⬜⬜ [EDM]","msgId":"3AB59D465CDB82F21CBC"},
